@@ -1,0 +1,24 @@
+# Topologia local (ADR-001): Nginx serve o Angular e faz proxy de /api para o Quarkus.
+# O backend NÃO publica porta no computador: só o Nginx é o ponto de entrada (AC-004).
+services:
+  backend:
+    build: ./backend
+    env_file: .env                      # entrega OFICINA_ADMIN_SENHA e OFICINA_JWT_CHAVE ao processo Quarkus
+    environment:
+      OFICINA_DB_ARQUIVO: /dados/oficina
+    volumes:
+      - oficina-dados:/dados            # H2 em arquivo; sobrevive a reinicializações (ADR-004)
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "${OFICINA_PORTA:-80}:80"
+    restart: unless-stopped
+
+volumes:
+  oficina-dados:

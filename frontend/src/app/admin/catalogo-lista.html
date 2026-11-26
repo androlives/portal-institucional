@@ -1,0 +1,72 @@
+<section class="head">
+    <div>
+        <span class="eyebrow">Administração do portfólio</span>
+        <h1>Catálogo de serviços</h1>
+        <p>Cadastre serviços, ajuste a composição e organize a ordem de exibição.</p>
+    </div>
+    <a class="button gold" routerLink="novo">＋ Novo serviço</a>
+</section>
+@if (erro(); as e) {
+    <div class="alert" role="alert">{{ e }}</div>
+}
+<section aria-label="Lista de serviços">
+    <div class="toolbar">
+        <input #q class="search" type="search" placeholder="Buscar por serviço ou veículo" aria-label="Buscar serviços"
+               (input)="busca.set(q.value)">
+        <div class="filters">
+            <button type="button" [class.active]="filtro() === 'TODOS'" (click)="filtro.set('TODOS')">Todos
+                ({{ itens().length }})
+            </button>
+            <button type="button" [class.active]="filtro() === 'PREMIUM'" (click)="filtro.set('PREMIUM')">Premium
+                ({{ premium() }})
+            </button>
+            <button type="button" [class.active]="filtro() === 'CLASSICOS'" (click)="filtro.set('CLASSICOS')">Clássicos
+                ({{ classicos() }})
+            </button>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Ordem</th>
+                <th>Serviço</th>
+                <th>Categoria</th>
+                <th>Veículo de referência</th>
+                <th>Preço</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+                @for (s of visiveis(); track s.id) {
+                    <tr>
+                        <td><span class="order">{{ fmt.pad(s.ordemExibicao) }}</span></td>
+                        <td class="name">{{ s.nome }}</td>
+                        <td><span class="category"
+                                  [class.classic]="s.categoria === 'CLASSICOS'">{{ fmt.rotuloCategoria(s.categoria) }}</span>
+                        </td>
+                        <td>{{ fmt.veiculo(s.veiculoReferencia) }}</td>
+                        <td class="price">{{ fmt.brl(s.precoTotalReferencia) }}</td>
+                        <td>
+                            <div class="actions">
+                                <a [routerLink]="[s.id]">Editar</a>
+                                @if (confirmando() === s.id) {
+                                    <button class="delete" type="button" (click)="excluir(s.id)">Confirmar exclusão
+                                    </button>
+                                    <button type="button" (click)="confirmando.set(null)">Cancelar</button>
+                                } @else {
+                                    <button class="delete" type="button" (click)="confirmando.set(s.id)">Excluir
+                                    </button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <td colspan="6">{{ carregando() ? 'Carregando…' : 'Nenhum serviço encontrado.' }}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

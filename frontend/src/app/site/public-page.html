@@ -1,0 +1,164 @@
+<div class="topbar">
+    <div class="wrap"><span>VEÍCULOS CLÁSSICOS E PREMIUM</span><span>SÃO PAULO · SP</span></div>
+</div>
+<header class="header">
+    <nav class="nav wrap" aria-label="Navegação principal">
+        <a href="#inicio" aria-label="Garagem Clássica & Premium — início"><img class="brand"
+                                                                                src="/assets/brand-lockup.svg"
+                                                                                alt="Garagem Clássica & Premium"></a>
+        <div class="navlinks">
+            <a href="#servicos">Serviços</a><a href="#oficina">A oficina</a><a href="#contato">Contato</a>
+            @if (auth.logado()) {
+                <a class="management-entry gestao-link" routerLink="/gestao">Gestão</a>
+            } @else {
+                <details class="management-entry">
+                    <summary>Gestão</summary>
+                    <form class="login-form" (submit)="entrar($event, senha.value)">
+                        <label for="admin-password">Senha do administrador</label>
+                        <input #senha id="admin-password" type="password" autocomplete="current-password"
+                               placeholder="Digite sua senha">
+                        <button type="submit"
+                                [disabled]="entrando()">{{ entrando() ? 'Verificando…' : 'Acessar gestão' }}
+                        </button>
+                        @if (loginErro(); as e) {
+                            <p class="login-erro" role="alert">{{ e }}</p>
+                        }
+                    </form>
+                </details>
+            }
+            <button class="contact-link" type="button" (click)="abrirSolicitacao()">Solicitar atendimento</button>
+        </div>
+    </nav>
+</header>
+<main>
+    <section id="inicio" class="hero">
+        <div class="wrap hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow">Clássicos · Premium · São Paulo</span>
+                <h1>Cuidado técnico para carros com história.</h1>
+                <p>Uma oficina de porte pequeno dedicada a veículos especiais — dos clássicos que atravessam gerações
+                    aos importados que pedem atenção aos detalhes.</p>
+                <div class="actions"><a class="button primary" href="#servicos">Explorar serviços</a><a
+                        class="button secondary" href="#contato">Entre em contato</a></div>
+            </div>
+            <div class="hero-art"><img src="/assets/editorial-garagem-classica-premium.jpg"
+                                       alt="Ilustração de um cupê clássico e um sedã contemporâneo em uma garagem de arco tradicional">
+            </div>
+        </div>
+    </section>
+
+    <section class="intro wrap">
+        <span class="eyebrow">Uma oficina, dois mundos</span>
+        <h2>O caráter de cada carro merece atenção.</h2>
+        <p>Serviços selecionados para quem valoriza engenharia, originalidade e cuidado — apresentados com escopo e
+            composição claros.</p>
+        <div class="rule"></div>
+    </section>
+
+    <section id="servicos" class="services wrap">
+        <div class="section-head">
+            <div><span class="eyebrow">Catálogo selecionado</span>
+                <h2>Serviços em destaque</h2></div>
+            <p>Referências para modelos específicos. O estado do veículo e as peças necessárias podem alterar o serviço
+                final.</p>
+        </div>
+        @switch (estado()) {
+            @case ('carregando') {
+                <p class="state" role="status">Carregando serviços…</p>
+            }
+            @case ('erro') {
+                <p class="state" role="alert">Não foi possível carregar o catálogo agora. Tente novamente em
+                    instantes.</p>
+            }
+            @default {
+                <div class="cards">
+                    @for (s of servicos(); track s.id; let i = $index) {
+                        <article class="card">
+                            <img class="card-art" [src]="s.imagemUrl" [alt]="fmt.altImagem(s.imagemUrl, s.nome)">
+                            <span class="number">{{ fmt.pad(i + 1) }} / {{ fmt.rotuloCategoria(s.categoria) }}</span>
+                            <h3>{{ s.nome }}</h3>
+                            <span class="vehicle">{{ fmt.veiculo(s.veiculoReferencia) }}</span>
+                            <div class="price"><small>Preço médio de
+                                referência</small><strong>{{ fmt.brl(s.precoTotalReferencia) }}</strong></div>
+                            <details>
+                                <summary>Ver composição</summary>
+                                <ul class="breakdown">
+                                    @for (c of s.componentesPreco; track $index) {
+                                        <li>
+                                            <span>{{ fmt.linhaComponente(c) }}</span><span>{{ fmt.brl(c.subtotal ?? c.quantidade * c.valorUnitario) }}</span>
+                                        </li>
+                                    }
+                                    <li><span>Total</span><span>{{ fmt.brl(s.precoTotalReferencia) }}</span></li>
+                                </ul>
+                                <p class="scope">{{ escopo(s) }}</p>
+                                @if (s.dataReferenciaPreco) {
+                                    <p class="scope">Referência de preço: {{ fmt.dataBr(s.dataReferenciaPreco) }}</p>
+                                }
+                            </details>
+                        </article>
+                    } @empty {
+                        <p class="state">Nenhum serviço cadastrado no momento.</p>
+                    }
+                    <article class="card">
+                        <span class="number">ATENDIMENTO</span>
+                        <h3>Converse com a oficina</h3>
+                        <p>Para veículos com configuração especial, consulte disponibilidade e escopo antes de levar o
+                            carro.</p>
+                        <div class="price"><small>São Paulo · SP</small><strong>↗</strong></div>
+                        <a class="button secondary" style="color:var(--pine);margin-top:auto" href="#contato">Ver
+                            contato</a>
+                    </article>
+                </div>
+            }
+        }
+    </section>
+
+    <section id="oficina" class="feature">
+        <div class="wrap feature-grid">
+            <div>
+                <span class="eyebrow">A oficina</span>
+                <h2>Uma equipe enxuta. Um olhar cuidadoso.</h2>
+                <p>Atendimento próximo para carros de luxo e colecionáveis em São Paulo. O conhecimento da equipe reúne
+                    diferentes níveis de experiência em mecânica, com o dono e a telefonista próximos da rotina de
+                    atendimento.</p>
+                <div class="team">
+                    <div><b>02</b>Mecânicos sêniores</div>
+                    <div><b>01</b>Mecânico intermediário</div>
+                    <div><b>01</b>Aprendiz</div>
+                </div>
+                <p style="font-size:.78rem">Equipe de referência do projeto. Nomes, credenciais e histórico individual
+                    não foram informados.</p>
+            </div>
+            <div class="feature-seal"><img src="/assets/brand-mark.svg"
+                                           alt=""><span>CLÁSSICOS · PREMIUM · SÃO PAULO</span></div>
+        </div>
+    </section>
+
+    <section id="contato" class="contact">
+        <div class="wrap contact-grid">
+            <div>
+                <span class="eyebrow">Contato e funcionamento</span>
+                <h2>Vamos conversar sobre seu carro?</h2>
+                <p>Entre em contato para confirmar disponibilidade, horários e detalhes do atendimento.</p>
+            </div>
+            <div class="contact-panel">
+                <p><strong>Garagem Clássica &amp; Premium</strong></p>
+                <p>São Paulo · SP</p>
+                <p>WhatsApp, email e horário de funcionamento<br><b>A definir pela oficina</b></p>
+                <p class="note">Endereço e canais de contato serão inseridos quando fornecidos.</p>
+            </div>
+        </div>
+    </section>
+
+    <app-request-dialog/>
+    @if (toast.mensagem(); as t) {
+        <div class="toast" role="status" aria-live="polite">{{ t }}</div>
+    }
+</main>
+<footer class="footer">
+    <div class="wrap footer-row">
+        <img src="/assets/brand-lockup.svg" alt="Garagem Clássica & Premium">
+        <span>© São Paulo, SP</span>
+        <a href="#inicio">Voltar ao início ↑</a>
+    </div>
+</footer>

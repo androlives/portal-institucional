@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title">
+  <title id="title">Emblema Garagem Clássica &amp; Premium</title>
+  <rect x="5" y="5" width="170" height="170" rx="85" fill="#142C2A" stroke="#B68B5A" stroke-width="2"/>
+  <path d="M41 132V79a49 49 0 0 1 98 0v53" fill="none" stroke="#D0AD7D" stroke-width="4"/>
+  <path d="M56 132V80a34 34 0 0 1 68 0v52" fill="none" stroke="#D0AD7D" stroke-width="2"/>
+  <path d="M66 132c9-12 16-21 24-30 8 9 15 18 24 30" fill="none" stroke="#F4F0E8" stroke-width="3"/>
+  <path d="M90 103v10m0 7v12" stroke="#D0AD7D" stroke-width="3"/>
+  <path d="M51 132h78" stroke="#D0AD7D" stroke-width="3"/>
+</svg>

@@ -1,0 +1,11 @@
+# Segredos
+.env
+!.env.example
+
+# Dados locais do backend
+backend/data/
+
+# IDE
+.idea/
+*.iml
+.vscode/

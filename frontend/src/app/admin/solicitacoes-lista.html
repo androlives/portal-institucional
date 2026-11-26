@@ -1,0 +1,93 @@
+<section class="head">
+    <div>
+        <span class="eyebrow">Atendimento</span>
+        <h1>Solicitações recebidas</h1>
+        <p>Leia o que cada pessoa informou e faça o contato fora do site, se necessário.</p>
+    </div>
+    @if (itens(); as l) {
+        <div class="count">{{ l.length }} {{ l.length === 1 ? 'solicitação' : 'solicitações' }}</div>
+    }
+</section>
+@if (erro(); as e) {
+    <div class="alert" role="alert">{{ e }}</div>
+}
+<section aria-label="Lista de solicitações">
+    <div class="toolbar">
+        <input #q class="search" type="search" placeholder="Buscar por nome ou telefone"
+               aria-label="Buscar solicitações" (input)="busca.set(q.value)">
+        <span class="hint">Não há status ou agendamento nesta tela; o contato é feito fora do site.</span>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Descrição</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+                @for (s of visiveis(); track s.id) {
+                    <tr>
+                        <td class="name">{{ s.nome }}</td>
+                        <td class="phone">{{ s.telefone }}</td>
+                        <td class="excerpt">{{ resumo(s) }}</td>
+                        <td>
+                            <div class="actions">
+                                <button type="button" (click)="ler(s)">Ler</button>
+                                @if (confirmando() === s.id) {
+                                    <button class="delete" type="button" (click)="excluir(s.id)">Confirmar exclusão
+                                    </button>
+                                    <button type="button" (click)="confirmando.set(null)">Cancelar</button>
+                                } @else {
+                                    <button class="delete" type="button" (click)="confirmando.set(s.id)">Excluir
+                                    </button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <td colspan="4">{{ itens() === null ? 'Carregando…' : 'Nenhuma solicitação encontrada.' }}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<dialog #dlg class="detalhe" aria-labelledby="modal-title" (click)="clicouFora($event)" (close)="detalhe.set(null)">
+    @if (detalhe(); as d) {
+        <section class="modal">
+            <header class="modal-head">
+                <div><span class="eyebrow">Solicitação</span>
+                    <h2 id="modal-title">{{ d.nome }}</h2></div>
+                <button class="close" type="button" aria-label="Fechar" (click)="fechar()">×</button>
+            </header>
+            <div class="modal-body">
+                <div class="detail-grid">
+                    <div class="detail"><label>Telefone</label><strong>{{ d.telefone }}</strong></div>
+                    <div class="detail"><label>Email</label>
+                        <p>{{ d.email || 'Não informado' }}</p></div>
+                    <div class="detail"><label>Endereço</label>
+                        <p>{{ fmt.enderecoTexto(d.endereco) || 'Não informado' }}</p></div>
+                    <div class="detail problem"><label>Problema descrito</label>
+                        <p>{{ d.descricaoProblema }}</p></div>
+                </div>
+            </div>
+            <footer class="modal-foot">
+                <small>O contato e eventual orçamento são feitos fora do site.</small>
+                @if (confirmando() === d.id) {
+                    <span>
+            <button class="button danger" type="button" (click)="excluir(d.id)">Confirmar exclusão</button>
+            <button class="button" type="button" (click)="confirmando.set(null)">Cancelar</button>
+          </span>
+                } @else {
+                    <button class="button danger" type="button" (click)="confirmando.set(d.id)">Excluir solicitação
+                    </button>
+                }
+            </footer>
+        </section>
+    }
+</dialog>

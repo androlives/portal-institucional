@@ -1,0 +1,28 @@
+name: Build das imagens
+
+# CI do projeto: constrói as imagens Docker a cada push e pull request.
+# Não publica imagens (nenhum login em registry, nenhum push de imagem) e não faz deploy.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-imagens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Criar o .env a partir do exemplo (só para o build; sem segredos reais)
+        run: cp .env.example .env
+
+      - name: Construir as imagens do frontend e do backend (sem publicar)
+        run: docker compose build

@@ -1,0 +1,30 @@
+# Build do Maven
+target/
+
+# Dados locais
+data/
+
+# Segredos
+.env
+.env.*
+
+# Controle de versão
+.git
+.gitignore
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.class
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Arquivos que não precisam ir para a imagem
+Dockerfile
+.dockerignore

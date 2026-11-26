@@ -1,0 +1,167 @@
+.eyebrow {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 700
+}
+
+.button {
+    display: inline-flex;
+    padding: 13px 18px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: bold;
+    font-size: .7rem;
+    border: 1px solid var(--brass)
+}
+
+.button.primary {
+    background: var(--brass);
+    color: #17231f
+}
+
+.request-dialog {
+    width: min(720px, calc(100% - 28px));
+    max-height: calc(100dvh - 28px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid #b68b5a;
+    background: #fbfaf6;
+    color: var(--ink);
+    box-shadow: 0 24px 80px #0005
+}
+
+.request-dialog::backdrop {
+    background: #102522b8;
+    backdrop-filter: blur(3px)
+}
+
+.dialog-head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 26px 16px;
+    border-bottom: 1px solid var(--line)
+}
+
+.dialog-head h2 {
+    font: normal 1.8rem/1.1 var(--serif);
+    color: var(--pine);
+    margin: 7px 0
+}
+
+.dialog-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .78rem
+}
+
+.dialog-close {
+    border: 0;
+    background: transparent;
+    color: var(--pine);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 5px
+}
+
+.request-form {
+    padding: 20px 26px 24px;
+    overflow: auto;
+    max-height: calc(100dvh - 155px)
+}
+
+.request-fields {
+    display: grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap: 14px
+}
+
+.request-fields label {
+    display: grid;
+    gap: 6px;
+    font-size: .72rem;
+    color: #34413a
+}
+
+.request-fields label span, .request-fields small {
+    font-size: .65rem;
+    color: #77796f
+}
+
+.request-fields .full {
+    grid-column: 1/-1
+}
+
+.request-fields input, .request-fields textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d9d1c4;
+    background: white;
+    font: inherit;
+    font-size: .82rem
+}
+
+.request-fields input:focus, .request-fields textarea:focus {
+    outline: 2px solid #b68b5a;
+    outline-offset: 1px
+}
+
+.request-fields textarea {
+    min-height: 95px;
+    resize: vertical
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px
+}
+
+.button.close-request {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--pine)
+}
+
+@media (max-width: 600px) {
+    .dialog-head {
+        padding: 18px 18px 14px
+    }
+
+    .request-form {
+        padding: 16px 18px 18px;
+        max-height: calc(100dvh - 135px)
+    }
+
+    .request-fields {
+        grid-template-columns:1fr
+    }
+
+    .request-fields .full {
+        grid-column: 1
+    }
+
+    .dialog-actions {
+        position: sticky;
+        bottom: -18px;
+        background: #fbfaf6;
+        padding: 12px 0 4px
+    }
+}
+
+.form-erro {
+    margin: 14px 0 0;
+    color: var(--red);
+    font-size: .78rem
+}
+
+.button:disabled {
+    opacity: .6;
+    cursor: wait
+}

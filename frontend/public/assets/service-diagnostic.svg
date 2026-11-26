@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="title desc">
+  <title id="title">Diagnóstico automotivo</title><desc id="desc">Ilustração de leitor de diagnóstico conectado a um automóvel.</desc>
+  <rect width="520" height="360" rx="18" fill="#E8E2D8"/>
+  <path d="M0 283h520v77H0z" fill="#D4C9B8"/>
+  <g transform="translate(38 80)">
+    <path d="M20 127c16-27 44-42 82-49l43-49c15-16 34-24 64-24h54c35 0 57 11 75 34l30 39c33 6 55 20 70 42l10 28-5 26H18l-5-25z" fill="#223B37" stroke="#182A28" stroke-width="5"/>
+    <path d="M161 39c14-15 29-21 50-21h51c25 0 41 8 55 25l27 33H125z" fill="#A9B4AA" stroke="#D7C4A5" stroke-width="3"/>
+    <circle cx="99" cy="164" r="31" fill="#202724" stroke="#B68B5A" stroke-width="5"/><circle cx="99" cy="164" r="12" fill="#C3B7A5"/>
+    <circle cx="346" cy="164" r="31" fill="#202724" stroke="#B68B5A" stroke-width="5"/><circle cx="346" cy="164" r="12" fill="#C3B7A5"/>
+    <path d="M17 126h66m282 0h56" stroke="#E6D9C6" stroke-width="6"/>
+  </g>
+  <g transform="translate(360 26)">
+    <rect width="105" height="155" rx="13" fill="#142C2A" stroke="#B68B5A" stroke-width="4"/>
+    <rect x="12" y="17" width="81" height="89" rx="5" fill="#E8E2D8"/>
+    <path d="M21 83l16-20 15 10 18-34 15 15" fill="none" stroke="#557B6E" stroke-width="5"/>
+    <circle cx="28" cy="130" r="5" fill="#B68B5A"/><circle cx="49" cy="130" r="5" fill="#B68B5A"/><circle cx="70" cy="130" r="5" fill="#B68B5A"/>
+    <path d="M0 170c-38 34-52 37-65 63" fill="none" stroke="#394642" stroke-width="6"/>
+  </g>
+</svg>

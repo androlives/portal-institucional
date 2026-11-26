@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Clássico e contemporâneo na garagem</title>
+  <desc id="desc">Ilustração editorial de um cupê clássico e um sedã contemporâneo diante de um arco de oficina.</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#E9E1D4"/><stop offset="1" stop-color="#C9BBA7"/></linearGradient>
+    <linearGradient id="door" x2="0" y2="1"><stop stop-color="#29413B"/><stop offset="1" stop-color="#132B29"/></linearGradient>
+    <linearGradient id="body" x2="0" y2="1"><stop stop-color="#A77B4F"/><stop offset="1" stop-color="#6E4B33"/></linearGradient>
+    <linearGradient id="modern" x2="0" y2="1"><stop stop-color="#6D7775"/><stop offset="1" stop-color="#344441"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#A69A89"/><stop offset="1" stop-color="#726D62"/></linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#wall)"/>
+  <path d="M0 0h1200v120H0z" fill="#F3EEE5"/>
+  <path d="M52 0v760M1148 0v760" stroke="#B8AA96" stroke-width="3" opacity=".7"/>
+  <path d="M120 565V292a480 480 0 0 1 960 0v273" fill="url(#door)"/>
+  <path d="M151 565V293a449 449 0 0 1 898 0v272" fill="none" stroke="#B68B5A" stroke-width="3" opacity=".9"/>
+  <path d="M0 555h1200v205H0z" fill="url(#floor)"/>
+  <path d="M120 620h960M80 684h1040" stroke="#C8BCA9" stroke-width="2" opacity=".45"/>
+  <g opacity=".82" fill="#D2C6B4">
+    <rect x="224" y="233" width="75" height="134" rx="36"/><rect x="900" y="233" width="75" height="134" rx="36"/>
+    <path d="M240 282h43m-43 18h43m-43 18h43M916 282h43m-43 18h43m-43 18h43" stroke="#6F786F" stroke-width="4"/>
+  </g>
+  <g opacity=".6" stroke="#D9CBB7" stroke-width="2" fill="none">
+    <path d="M350 178h500M390 195h420"/><path d="M600 142v44"/>
+  </g>
+  <!-- classic coupe -->
+  <g transform="translate(105 300)">
+    <ellipse cx="332" cy="278" rx="308" ry="35" fill="#1C2825" opacity=".28"/>
+    <path d="M25 219c19-41 63-67 127-79l70-83c27-31 65-47 115-48l72 3c56 3 94 22 121 59l46 66c43 9 72 25 92 52l21 43-8 39H22l-8-28z" fill="url(#body)" stroke="#392E26" stroke-width="5"/>
+    <path d="M245 75c25-25 55-36 94-36l65 3c42 2 70 14 91 42l43 56H193z" fill="#243834" stroke="#D4BA93" stroke-width="4"/>
+    <path d="M347 42l-8 99M196 145h348" stroke="#D4BA93" stroke-width="3"/>
+    <path d="M60 207c44-27 94-33 150-30m167 0c89-4 150 4 218 32" fill="none" stroke="#D9B98D" stroke-width="3" opacity=".8"/>
+    <path d="M16 224q47-28 91-17l14 28-11 16H18zM589 225q42-21 89 8l11 17h-91l-18-11z" fill="#EFE2C4" stroke="#4A3930" stroke-width="4"/>
+    <path d="M21 269h668" stroke="#D6B78B" stroke-width="4"/>
+    <circle cx="160" cy="271" r="53" fill="#202521" stroke="#C2B59F" stroke-width="7"/><circle cx="160" cy="271" r="25" fill="#A89B86" stroke="#E6D9C4" stroke-width="4"/>
+    <circle cx="535" cy="271" r="53" fill="#202521" stroke="#C2B59F" stroke-width="7"/><circle cx="535" cy="271" r="25" fill="#A89B86" stroke="#E6D9C4" stroke-width="4"/>
+    <path d="M142 271h36m-18-18v36M517 271h36m-18-18v36" stroke="#515750" stroke-width="4"/>
+    <path d="M274 199h80" stroke="#46382D" stroke-width="5"/><path d="M38 248h52m528 0h49" stroke="#F0DAB7" stroke-width="5"/>
+  </g>
+  <!-- contemporary luxury sedan -->
+  <g transform="translate(555 390) scale(.78)">
+    <ellipse cx="335" cy="241" rx="300" ry="31" fill="#1C2825" opacity=".32"/>
+    <path d="M35 185c22-36 64-56 133-66l79-69c28-23 58-34 105-35l70 5c52 4 87 18 112 47l52 58c44 8 76 27 97 55l16 43-10 39H24l-8-34z" fill="url(#modern)" stroke="#273330" stroke-width="5"/>
+    <path d="M271 62c25-22 49-31 83-31l67 4c39 2 63 13 85 36l45 52H221z" fill="#253B39" stroke="#C2AD8D" stroke-width="3"/>
+    <path d="M411 35l-5 88M223 127h328" stroke="#B8A789" stroke-width="2"/>
+    <path d="M24 190q48-31 94-16l11 27-12 13H25zM643 190q47-22 93 5l16 19h-95l-19-12z" fill="#E7D8BD" stroke="#283431" stroke-width="4"/>
+    <path d="M20 224h704" stroke="#B68B5A" stroke-width="3"/>
+    <circle cx="176" cy="226" r="49" fill="#1D2422" stroke="#B6AA98" stroke-width="7"/><circle cx="176" cy="226" r="24" fill="#778078" stroke="#DED2BE" stroke-width="4"/>
+    <circle cx="565" cy="226" r="49" fill="#1D2422" stroke="#B6AA98" stroke-width="7"/><circle cx="565" cy="226" r="24" fill="#778078" stroke="#DED2BE" stroke-width="4"/>
+    <path d="M156 226h40m-20-20v40M545 226h40m-20-20v40" stroke="#37413D" stroke-width="4"/>
+  </g>
+  <g fill="#F2E9DB" opacity=".8"><circle cx="363" cy="222" r="3"/><circle cx="838" cy="222" r="3"/><circle cx="600" cy="176" r="3"/></g>
+</svg>

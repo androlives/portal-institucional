@@ -1,0 +1,162 @@
+[
+  {
+    "nome": "Revisão essencial",
+    "categoria": "PREMIUM",
+    "ordemExibicao": 1,
+    "veiculoReferencia": {
+      "marca": "Audi",
+      "modelo": "A4",
+      "motorVersao": "2.0 TFSI",
+      "ano": 2018
+    },
+    "descricao": "Troca de óleo e filtro com inspeção básica.",
+    "observacaoEscopo": "Filtros adicionais e reparos não incluídos.",
+    "imagemUrl": "/assets/servico-revisao-audi-a4.jpg",
+    "componentesPreco": [
+      {
+        "descricao": "Óleo e filtro",
+        "natureza": "PECA_MATERIAL",
+        "quantidade": 1,
+        "unidade": "CONJUNTO",
+        "valorUnitario": 450
+      },
+      {
+        "descricao": "Consumíveis e checagem",
+        "natureza": "PECA_MATERIAL",
+        "quantidade": 1,
+        "unidade": "ITEM",
+        "valorUnitario": 110
+      },
+      {
+        "descricao": "Mão de obra",
+        "natureza": "MAO_DE_OBRA",
+        "quantidade": 1.5,
+        "unidade": "HORA",
+        "valorUnitario": 220
+      }
+    ]
+  },
+  {
+    "nome": "Diagnóstico eletrônico",
+    "categoria": "PREMIUM",
+    "ordemExibicao": 2,
+    "veiculoReferencia": {
+      "marca": "Audi",
+      "modelo": "A4",
+      "motorVersao": "2.0 TFSI",
+      "ano": 2018
+    },
+    "descricao": "Leitura de falhas e avaliação inicial.",
+    "observacaoEscopo": "Componentes e reparos não incluídos.",
+    "imagemUrl": "/assets/servico-diagnostico-eletronico-audi-a4.jpg",
+    "componentesPreco": [
+      {
+        "descricao": "Equipamento e insumos",
+        "natureza": "OUTRO",
+        "quantidade": 1,
+        "unidade": "ITEM",
+        "valorUnitario": 120
+      },
+      {
+        "descricao": "Análise técnica",
+        "natureza": "MAO_DE_OBRA",
+        "quantidade": 1.5,
+        "unidade": "HORA",
+        "valorUnitario": 220
+      }
+    ]
+  },
+  {
+    "nome": "Inspeção de freios e suspensão",
+    "categoria": "PREMIUM",
+    "ordemExibicao": 3,
+    "veiculoReferencia": {
+      "marca": "Audi",
+      "modelo": "A4",
+      "motorVersao": "2.0 TFSI",
+      "ano": 2018
+    },
+    "descricao": "Pastilhas, discos, amortecedores, alinhamento e reparos não incluídos.",
+    "imagemUrl": "/assets/servico-inspecao-freios-suspensao-audi-a4.jpg",
+    "componentesPreco": [
+      {
+        "descricao": "Consumíveis e elevador",
+        "natureza": "OUTRO",
+        "quantidade": 1,
+        "unidade": "ITEM",
+        "valorUnitario": 60
+      },
+      {
+        "descricao": "Inspeção técnica",
+        "natureza": "MAO_DE_OBRA",
+        "quantidade": 1.5,
+        "unidade": "HORA",
+        "valorUnitario": 220
+      }
+    ]
+  },
+  {
+    "nome": "Inspeção para voltar à rua",
+    "categoria": "CLASSICOS",
+    "ordemExibicao": 1,
+    "veiculoReferencia": {
+      "marca": "Volkswagen",
+      "modelo": "Fusca",
+      "motorVersao": "1300",
+      "ano": 1979
+    },
+    "descricao": "Avaliação de freios, alimentação, ignição e pneus.",
+    "observacaoEscopo": "Reparos e peças não incluídos.",
+    "imagemUrl": "/assets/servico-inspecao-fusca-1979.jpg",
+    "componentesPreco": [
+      {
+        "descricao": "Materiais de checagem",
+        "natureza": "OUTRO",
+        "quantidade": 1,
+        "unidade": "ITEM",
+        "valorUnitario": 80
+      },
+      {
+        "descricao": "Inspeção técnica",
+        "natureza": "MAO_DE_OBRA",
+        "quantidade": 2.5,
+        "unidade": "HORA",
+        "valorUnitario": 180
+      }
+    ]
+  },
+  {
+    "nome": "Revisão e regulagem de carburador",
+    "categoria": "CLASSICOS",
+    "ordemExibicao": 2,
+    "veiculoReferencia": {
+      "marca": "Solex 30 PIC",
+      "modelo": "Fusca 1300"
+    },
+    "descricao": "Recuperação de corpo/eixo e peças adicionais não incluídas.",
+    "imagemUrl": "/assets/servico-carburador-solex-fusca.jpg",
+    "componentesPreco": [
+      {
+        "descricao": "Kit de reparo",
+        "natureza": "PECA_MATERIAL",
+        "quantidade": 1,
+        "unidade": "ITEM",
+        "valorUnitario": 95
+      },
+      {
+        "descricao": "Limpeza e insumos",
+        "natureza": "OUTRO",
+        "quantidade": 1,
+        "unidade": "ITEM",
+        "valorUnitario": 35
+      },
+      {
+        "descricao": "Serviço técnico",
+        "natureza": "MAO_DE_OBRA",
+        "quantidade": 2,
+        "unidade": "HORA",
+        "valorUnitario": 180
+      }
+    ]
+  }
+]

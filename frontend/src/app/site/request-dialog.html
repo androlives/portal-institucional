@@ -1,0 +1,40 @@
+<dialog class="request-dialog" #dlg aria-labelledby="request-title" (click)="clicouFora($event)">
+    <header class="dialog-head">
+        <div>
+            <span class="eyebrow">Fale com a oficina</span>
+            <h2 id="request-title">Conte o que seu carro precisa.</h2>
+            <p>Envie seus dados para a equipe conversar com você. Não é um agendamento.</p>
+        </div>
+        <button class="dialog-close" type="button" aria-label="Fechar" (click)="fechar()">×</button>
+    </header>
+    <form class="request-form" [formGroup]="form" (ngSubmit)="enviar()">
+        <div class="request-fields">
+            <label>Nome *<input formControlName="nome" autocomplete="name" placeholder="Seu nome"></label>
+            <label>Telefone *<input formControlName="telefone" type="tel" autocomplete="tel"
+                                    placeholder="(11) 99999-9999"></label>
+            <label>Email <span>opcional</span><input formControlName="email" type="email" autocomplete="email"
+                                                     placeholder="voce@email.com"></label>
+            <label>Rua <span>opcional</span><input formControlName="rua" autocomplete="address-line1"
+                                                   placeholder="Nome da rua"></label>
+            <label>Número <span>opcional</span><input formControlName="numero" placeholder="Número"></label>
+            <label>Complemento <span>opcional</span><input formControlName="complemento"
+                                                           placeholder="Apartamento, sala etc."></label>
+            <label>CEP <span>opcional</span><input formControlName="cep" autocomplete="postal-code"
+                                                   placeholder="00000-000"></label>
+            <label class="full">Descreva o problema *
+                <textarea formControlName="descricaoProblema" maxlength="500"
+                          placeholder="Conte brevemente o que está acontecendo com o veículo."></textarea>
+                <small>{{ form.controls.descricaoProblema.value.length }}/500 caracteres.</small>
+            </label>
+        </div>
+        @if (erro(); as e) {
+            <p class="form-erro" role="alert">{{ e }}</p>
+        }
+        <div class="dialog-actions">
+            <button class="button close-request" type="button" (click)="fechar()">Fechar</button>
+            <button class="button primary" type="submit"
+                    [disabled]="enviando()">{{ enviando() ? 'Enviando…' : 'Enviar solicitação' }}
+            </button>
+        </div>
+    </form>
+</dialog>

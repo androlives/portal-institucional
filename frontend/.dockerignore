@@ -1,0 +1,30 @@
+# Dependências (serão instaladas no container)
+node_modules/
+
+# Build (será gerado no container)
+dist/
+.angular/
+
+# Segredos
+.env
+
+# Controle de versão
+.git
+.gitignore
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Arquivos que não precisam ir para a imagem
+Dockerfile
+.dockerignore

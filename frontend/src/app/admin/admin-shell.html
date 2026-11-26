@@ -1,0 +1,20 @@
+<header class="top">
+    <div class="wrap">
+        <a routerLink="/" aria-label="Voltar ao site público"><img class="logo" src="/assets/brand-lockup.svg"
+                                                                   alt="Garagem Clássica & Premium"></a>
+        <span class="admin-label">Área administrativa</span>
+        <button class="logout" type="button" (click)="auth.sair()">Sair da gestão</button>
+    </div>
+</header>
+<main class="wrap">
+    <nav class="admin-nav" aria-label="Gestão">
+        <a routerLink="catalogo" routerLinkActive="active">Catálogo</a>
+        <a routerLink="solicitacoes" routerLinkActive="active">Solicitações @if (total() !== null) {
+            <span>{{ total() }}</span>
+        }</a>
+    </nav>
+    <router-outlet/>
+</main>
+<footer class="footer">
+    <div class="wrap"><span>Garagem Clássica &amp; Premium · Gestão</span><span>São Paulo · SP</span></div>
+</footer>

@@ -1,0 +1,32 @@
+:root {
+    --pine: #142c2a;
+    --pine2: #203b36;
+    --deep: #102522;
+    --ink: #222824;
+    --muted: #686c64;
+    --paper: #f4f0e8;
+    --white: #fbfaf6;
+    --line: #d9d1c4;
+    --brass: #b68b5a;
+    --sand: #e8e2d8;
+    --green: #e1e9e1;
+    --red: #8b453b;
+    --serif: Georgia, 'Times New Roman', serif;
+    --sans: Arial, Helvetica, sans-serif
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55
+}

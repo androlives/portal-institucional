@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="title desc">
+  <title id="title">Carburador clássico</title><desc id="desc">Ilustração técnica simplificada de carburador Solex revisado em bancada.</desc>
+  <rect width="520" height="360" rx="18" fill="#E8E2D8"/>
+  <path d="M0 278h520v82H0z" fill="#D4C9B8"/>
+  <path d="M58 274h404" stroke="#706B61" stroke-width="11" stroke-linecap="round"/>
+  <path d="M105 274v30m310-30v30" stroke="#706B61" stroke-width="10"/>
+  <g transform="translate(148 50)" stroke="#443F36" stroke-width="5" stroke-linejoin="round">
+    <path d="M35 42h152l24 24v40l-22 21v91H57v-45l-29-26V80z" fill="#B68B5A"/>
+    <path d="M58 42V20h104v22M58 85h128M75 127h99M79 169h101" fill="none"/>
+    <path d="M94 20V2h34v18M115 2V-5" fill="none"/>
+    <path d="M81 67v18m33-18v18m34-18v18" stroke="#EFE7DB" stroke-width="4"/>
+    <circle cx="76" cy="147" r="10" fill="#E8E2D8"/><circle cx="162" cy="147" r="10" fill="#E8E2D8"/>
+    <path d="M96 218v30h51v-30M35 98H8V70h22M211 92h32v30h-28" fill="#D5C4AA"/>
+  </g>
+  <g fill="none" stroke="#53645B" stroke-width="4" opacity=".8"><circle cx="90" cy="80" r="18"/><path d="M90 51v12m0 34v12M61 80h12m34 0h12"/><path d="M394 81l22 22 43-51"/></g>
+</svg>
