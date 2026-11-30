@@ -2,6 +2,12 @@
 
 Site institucional (Angular) servido pelo Nginx, com backend Quarkus (Java 21) e H2 em arquivo, tudo em containers Docker. Não há publicação, domínio público nem conta em nuvem.
 
+# Entrega — Garagem Clássica & Premium
+
+**Projeto:** Meu Negócio na Nuvem — simulação de publicação de site institucional  
+**Aluno(a):** Andre Rodrigues de Oliveira e Lucas Rodrigues da Silva Leite
+**Repositório:** https://github.com/androlives/portal-institucional
+
 ## Pré-requisitos
 Docker e Docker Compose v2 (`docker compose version`). A porta 80 do computador precisa estar livre (ou defina `OFICINA_PORTA` em `.env`).
 

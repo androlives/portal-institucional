@@ -64,11 +64,11 @@ Segurança local: senha e chave JWT vêm do .env (ignorado pelo Git), gerado pel
 Localizadas em docs/evidencias/:
 
 Arquivo	O que mostra
-01-site-localhost.png	Site acessado em http://localhost
-02-site-oficina-test.png	Mesmo site acessado em http://oficina.test (alias funcionando)
-03-gestao-catalogo.png	Área de gestão → Catálogo com os 5 serviços cadastrados
-04-github-actions-verde.png	Workflow do GitHub Actions executado com sucesso
-Se algum print ainda não existir, remova a linha correspondente da tabela antes de entregar.
+01-site-localhost-e-catalago.png	Site acessado em http://localhost e Catálogo com os 5 serviços cadastrados
+02-site-oficina-test.png		Mesmo site acessado em http://oficina.test (alias funcionando)
+05-github-actions-verde-1.png		Workflow do GitHub Actions executado com sucesso
+06-github-actions-verde-2.png		Workflow do GitHub Actions executado com sucesso
+
 
 6. Simulação de domínio oficina.test
 O alias é local e manual — precisa ser configurado em cada máquina que for acessar. Instruções:
